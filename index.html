@@ -1,79 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ef">
-  <meta name="description" content="Discover thoughtfully selected jewellery at Diane. Browse necklaces, bracelets, rings and earrings, then contact the seller to order.">
-  <title>Diane — Jewellery, with feeling</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-  <div class="announcement">A little something special, for every day <span>✳</span></div>
-  <header class="site-header">
-    <a class="wordmark" href="#" aria-label="Diane home">diane<span>.</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn" id="search-toggle" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button class="bag-btn" id="bag-open" aria-label="Open inquiry bag">Your bag <span id="bag-count">0</span></button>
-      <button class="menu-btn" id="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-  </header>
-  <div class="mobile-nav" id="mobile-nav"><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#contact">Contact</a></div>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">THE DIANE EDIT · EVERYDAY TREASURES</p>
-        <h1>Jewellery that<br><em>feels like you.</em></h1>
-        <p class="hero-description">Little details. Beautiful moments. Find the pieces that make your everyday feel a little more special.</p>
-        <a class="dark-button" href="#shop">Explore the collection <span>↗</span></a>
-        <div class="hero-foot"><span>01 / THE COLLECTION</span><span>THOUGHTFULLY SELECTED</span></div>
-      </div>
-      <div class="hero-art">
-        <div class="hero-image"></div>
-        <div class="hero-stamp"><span>made to</span><strong>shine</strong><span>your way</span></div>
-        <div class="hero-caption">THE ART OF THE LITTLE THINGS</div>
-      </div>
-    </section>
-    <section class="intro-strip"><span>✳</span><p>Pieces to keep close. Styles to make your own.</p><span>✳</span></section>
-    <section class="shop-section" id="shop">
-      <div class="section-top">
-        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>favourite.</em></h2></div>
-        <p class="section-note">Browse the edit, save the pieces you love, and send your enquiry straight to the seller.</p>
-      </div>
-      <div class="shop-controls">
-        <div class="filters" id="filters" aria-label="Filter products">
-          <button class="filter active" data-filter="All">All pieces <span id="all-count"></span></button>
-          <button class="filter" data-filter="Necklaces">Necklaces</button>
-          <button class="filter" data-filter="Earrings">Earrings</button>
-          <button class="filter" data-filter="Bracelets">Bracelets</button>
-          <button class="filter" data-filter="Rings">Rings</button>
-        </div>
-        <label class="search-field"><span>⌕</span><input id="product-search" type="search" placeholder="Search the collection…" aria-label="Search products"></label>
-      </div>
-      <div class="results-line"><span id="results-count">19 pieces</span><span>PRICES AVAILABLE ON ENQUIRY</span></div>
-      <div class="product-grid" id="product-grid"></div>
-      <div class="no-results" id="no-results" hidden>No pieces found. Try another search.</div>
-    </section>
-    <section class="story-section" id="story">
-      <div class="story-image"></div>
-      <div class="story-copy"><p class="eyebrow">A NOTE FROM DIANE</p><h2>It’s the little<br><em>things that stay.</em></h2><p>Jewellery is more than something you wear. It can hold a memory, mark a moment, or simply make an ordinary day feel like yours. Explore the collection and find a piece that speaks to you.</p><a href="#shop" class="text-link">Discover the edit <span>↗</span></a></div>
-    </section>
-    <section class="contact-section" id="contact"><p class="eyebrow">LET’S FIND YOUR PIECE</p><h2>Something caught<br><em>your eye?</em></h2><p>Send an enquiry about a piece or a selection of favourites. The seller will help with availability, pricing and delivery details.</p><button class="dark-button" id="contact-button">Contact the seller <span>↗</span></button></section>
-  </main>
-  <footer class="site-footer"><a class="wordmark" href="#">diane<span>.</span></a><p>Jewellery, with feeling.</p><span>© <span id="year"></span> DIANE STORE</span></footer>
-  <div class="overlay" id="overlay"></div>
-  <aside class="bag-drawer" id="bag-drawer" aria-label="Your enquiry bag" aria-hidden="true">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Your bag <span id="drawer-count">(0)</span></h3></div><button class="close-btn" id="bag-close" aria-label="Close bag">×</button></div>
-    <div class="bag-items" id="bag-items"><p class="bag-empty">Your bag is waiting for something lovely.</p></div>
-    <div class="drawer-foot"><p>Prices and availability will be confirmed by the seller.</p><button class="dark-button full-button" id="send-enquiry">Send enquiry <span>↗</span></button></div>
-  </aside>
-  <div class="product-modal" id="product-modal" aria-hidden="true"><button class="close-btn modal-close" id="modal-close" aria-label="Close details">×</button><div class="modal-image" id="modal-image"></div><div class="modal-copy"><p class="eyebrow" id="modal-category"></p><h3 id="modal-name"></h3><p id="modal-description"></p><p class="modal-price">Price on request</p><button class="dark-button" id="modal-add">Add to your bag <span>+</span></button></div></div>
-  <script src="assets/js/app.js"></script>
-</body>
-</html>
+---
+layout: default
+title: Jewellery, with feeling
+description: Discover thoughtfully selected jewellery at Diane. Browse necklaces, bracelets, rings and earrings, then contact the seller to order.
+---
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy">
+<p class="eyebrow">THE DIANE EDIT · EVERYDAY TREASURES</p><h1 id="hero-title">Jewellery that<br><em>feels like you.</em></h1>
+<p class="hero-description">{{ site.data.site.description }}</p><a class="dark-button" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
+<div class="hero-foot"><span>01 / THE COLLECTION</span><span>THOUGHTFULLY SELECTED</span></div></div>
+<div class="hero-art"><div class="hero-image" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:100% 25%" role="img" aria-label="Golden teardrop necklace"></div>
+<div class="hero-stamp" aria-label="Made to shine your way"><span>made to</span><strong>shine</strong><span>your way</span></div><div class="hero-caption">THE ART OF THE LITTLE THINGS</div></div></section>
+<section class="intro-strip" aria-label="Diane collection message"><span aria-hidden="true">✳</span><p>Pieces to keep close. Styles to make your own.</p><span aria-hidden="true">✳</span></section>
+<section class="shop-section" id="shop" aria-labelledby="shop-title"><div class="section-top"><div><p class="eyebrow">THE COLLECTION</p><h2 id="shop-title">Find your <em>favourite.</em></h2></div><p class="section-note">Browse the edit, save the pieces you love, and send your enquiry straight to the seller.</p></div>
+<div class="shop-controls"><div class="filters" id="filters" role="group" aria-label="Filter products">
+<button class="filter active" type="button" data-filter="All" aria-pressed="true">All pieces <span>({{ site.data.products.size }})</span></button>
+{% assign categories = site.data.products | map: "category" | uniq %}{% for category in categories %}<button class="filter" type="button" data-filter="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>{% endfor %}
+</div><label class="search-field"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search the collection…" aria-label="Search products" autocomplete="off"></label></div>
+<div class="results-line"><span id="results-count" aria-live="polite">{{ site.data.products.size }} pieces</span><span>PRICES AVAILABLE ON ENQUIRY</span></div>
+<div class="product-grid" id="product-grid">{% for product in site.data.products %}
+<article class="product-card" data-product-card data-category="{{ product.category | escape }}" data-search="{{ product.name | downcase | escape }} {{ product.category | downcase | escape }} {{ product.description | downcase | escape }}">
+<button class="product-photo" type="button" data-view="{{ product.id }}" aria-label="View {{ product.name | escape }}" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:{{ product.position }}"><span class="photo-cta" aria-hidden="true">VIEW PIECE ↗</span></button>
+<div class="product-info"><span class="product-category">{{ product.category | escape }}</span><h3 class="product-name">{{ product.name | escape }}</h3><div class="product-meta"><span class="price-label">Price on request</span><button class="quick-add" type="button" data-add="{{ product.id }}" aria-label="Add {{ product.name | escape }} to your enquiry bag">Add to bag +</button></div></div></article>{% endfor %}</div>
+<div class="no-results" id="no-results" hidden>No pieces found. Try another search or category.</div><noscript><p class="no-results">The catalogue is visible above. Enable JavaScript to use filters, product details and the enquiry bag.</p></noscript></section>
+<section class="story-section" id="story" aria-labelledby="story-title"><div class="story-image" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:66.667% 0%" role="img" aria-label="Pearl blossom necklace"></div>
+<div class="story-copy"><p class="eyebrow">A NOTE FROM DIANE</p><h2 id="story-title">It’s the little<br><em>things that stay.</em></h2><p>Jewellery is more than something you wear. It can hold a memory, mark a moment, or simply make an ordinary day feel like yours. Explore the collection and find a piece that speaks to you.</p><a href="#shop" class="text-link">Discover the edit <span aria-hidden="true">↗</span></a></div></section>
+<section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">LET’S FIND YOUR PIECE</p><h2 id="contact-title">Something caught<br><em>your eye?</em></h2><p>Send an enquiry about a piece or a selection of favourites. The seller will help with availability, pricing and delivery details.</p><button class="dark-button" id="contact-button" type="button">Contact the seller <span aria-hidden="true">↗</span></button></section>
+<div class="overlay" id="overlay" hidden></div>
+<aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true" inert><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3 id="bag-title">Your bag <span id="drawer-count">(0)</span></h3></div><button class="close-btn" id="bag-close" type="button" aria-label="Close bag">×</button></div>
+<div class="bag-items" id="bag-items"><p class="bag-empty">Your bag is waiting for something lovely.</p></div><div class="drawer-foot"><form class="enquiry-form" id="enquiry-form">
+<label for="e-name">Your name *</label><input id="e-name" name="name" autocomplete="name" placeholder="e.g. Amina" required><label for="e-location">Delivery area *</label><input id="e-location" name="location" autocomplete="address-level2" placeholder="City or area" required><label for="e-notes">Notes (optional)</label><textarea id="e-notes" name="notes" placeholder="Colour, size, occasion…"></textarea>
+<p>Prices and availability will be confirmed by the seller.</p><button class="dark-button full-button" id="send-enquiry" type="submit">Send enquiry <span aria-hidden="true">↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form></div></aside>
+<section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" aria-describedby="modal-description" aria-hidden="true" inert><button class="close-btn modal-close" id="modal-close" type="button" aria-label="Close product details">×</button><div class="modal-image" id="modal-image"></div><div class="modal-copy"><p class="eyebrow" id="modal-category"></p><h3 id="modal-name"></h3><p id="modal-description"></p><p class="modal-price">Price on request</p><button class="dark-button" id="modal-add" type="button">Add to your bag <span aria-hidden="true">+</span></button></div></section>
