@@ -1,0 +1,13 @@
+title: Diane Store
+description: Thoughtfully selected jewellery for everyday treasures. Explore necklaces, bracelets, rings and earrings, then send a simple enquiry to the seller.
+url: "https://smart01-bot.github.io"
+baseurl: "/Diane.store"
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
+  - HOW-TO-PUSH.txt
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
