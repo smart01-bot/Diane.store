@@ -31,7 +31,8 @@
         "image": {{ product.image | relative_url | jsonify }},
         "position": {{ product.position | default: "center" | jsonify }},
         "description": {{ product.description | jsonify }},
-        "imageAlt": {{ product.image_alt | jsonify }}
+        "imageAlt": {{ product.image_alt | jsonify }},
+        "availability": {{ product.availability | default: "Ask for availability" | jsonify }}
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ];
