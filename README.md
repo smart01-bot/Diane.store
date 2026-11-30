@@ -26,3 +26,26 @@ Edit `_data/products.yml` for product names, categories and descriptions. Images
 
 ## Deploy
 GitHub **Settings → Pages → Deploy from a branch → main → /(root)**. Site URL: `https://smart01-bot.github.io/Diane.store/`.
+
+## Customer experience updates
+
+- Customer wishlist with add/remove controls; saved locally in the visitor's browser using localStorage. It is device/browser-specific and is not synced between devices.
+- Catalogue sorting: featured order, name A–Z, name Z–A, and category.
+- Product availability copy can be maintained per item in `_data/products.yml` with an optional `availability` field. Example values include `In stock`, `Limited availability`, `Out of stock`, or `Ask for availability`. Only use a status that the seller has verified. If omitted, the storefront displays `Ask for availability`.
+- The product data bridge exposes the availability field to the browser. Existing product entries do not claim stock counts or variants.
+
+## Local preview and build check
+
+Install Ruby and Jekyll, then run:
+
+```sh
+gem install jekyll
+jekyll build --baseurl "/Diane.store"
+jekyll serve --baseurl "/Diane.store"
+```
+
+A GitHub Actions workflow builds the site for pull requests and pushes to `main`.
+
+## Commerce capabilities and boundaries
+
+The current site remains an enquiry-based catalogue. The wishlist and enquiry bag are browser-local conveniences, not a customer account or order database. Do not collect card details in static pages. A production checkout requires a payment provider integration and a trusted server-side endpoint/webhook; order tracking and verified customer reviews also require persistent backend storage. Product options can be added as structured YAML data once the seller confirms the actual options for each item.
