@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const KEY='diane-enquiry-bag-v2', products=window.DIANE_PRODUCTS||[], byId=new Map(products.map(p=>[+p.id,p]));
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $=(s,root=document)=>[...root.querySelectorAll(s)];
 const drawer=$('#bag-drawer'), modal=$('#product-modal'), overlay=$('#overlay');
 let bag=(()=>{try{return [...new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(Number))].map(id=>byId.get(id)).filter(Boolean)}catch(_){return []}})(), active=null,lastFocus=null,timer;
 const bg=p=>`background-image:url("${p.image}");background-position:${p.position||'center'}`;
