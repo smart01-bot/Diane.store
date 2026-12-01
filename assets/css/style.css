@@ -189,3 +189,97 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline-color:var(--ros
   .bag-btn{background:#fff9fa}
   .wish-open{background:#f8e3e9}
 }
+
+
+/* DC Luxe — high-saturation berry and rose colour pass */
+:root{
+  --ink:#351b2b;
+  --muted:#795c6c;
+  --paper:#fff3f6;
+  --white:#fffdfd;
+  --line:#e8bdcc;
+  --gold:#c43d70;
+  --pink:#f0bdcd;
+  --mulberry:#681b42;
+  --rose:#d63f78;
+  --plum:#321326;
+  --sage-dark:#681b42;
+}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:#e89ab2;color:#351b2b}
+.announcement{background:#321326;color:#fff4f7}
+.announcement span{color:#ff9fbd}
+.site-header{background:rgba(255,243,246,.98);border-bottom-color:#e8bdcc}
+.wordmark span{color:#d63f78}
+.desktop-nav{color:#70485e}
+.desktop-nav a:hover,.text-link:hover{color:#c12e68}
+.bag-btn{border-color:#d88ba5;color:#681b42;background:#fff7f9}
+.bag-btn:hover{border-color:#c43d70;background:#f8dfe8}
+.bag-btn span{background:#681b42;color:#fff}
+.wish-open{background:#f4cbd8;border-color:#d36c8e}
+.icon-btn svg{stroke:#681b42}
+.eyebrow{color:#c12e68}
+.hero h1 em,.section-top h2 em,.story-copy h2 em,.contact-section h2 em{color:#c12e68}
+.hero-description,.section-note{color:#795c6c}
+.dark-button{background:#681b42;border-color:#681b42;color:#fff8fa}
+.dark-button:hover{background:#9d285a;border-color:#9d285a}
+.hero-foot{color:#966f83}
+.hero-stamp{background:#e98eaa;color:#4d1e38}
+.hero-stamp strong{color:#681b42}
+.hero-caption{color:#a14e70}
+.intro-strip{background:#eaa0b8;color:#4c1c36}
+.intro-strip p{color:#4c1c36}
+.intro-strip span{color:#8b214e}
+.shop-section{background:#fff7f9}
+.shop-controls{border-bottom-color:#e8bdcc}
+.filter{color:#936e80}
+.filter.active{color:#681b42;border-bottom:2px solid #d63f78}
+.search-field{border-bottom-color:#d88ba5}
+.search-field span{color:#c43d70}
+.search-field input{color:#351b2b}
+.results-line{color:#8f687d}
+.sort-control select{border-color:#e0afc0;background:#fff9fa;color:#681b42}
+.product-photo{background-color:#f5e1e8}
+.photo-cta{background:rgba(255,247,249,.97);color:#681b42}
+.product-category{color:#b33b68}
+.price-label{color:#795c6c}
+.quick-add{color:#b52e67}
+.quick-add:hover{color:#681b42}
+.save-piece{color:#b52e67;border-color:#e8bdcc;background:#fff7f9}
+.save-piece[aria-pressed=true]{background:#f3c5d4;border-color:#d75b84;color:#681b42}
+.story-section{background:#f1c3d1}
+.story-copy>p:not(.eyebrow){color:#70485e}
+.text-link{border-bottom-color:#c75a80;color:#681b42}
+.contact-section{background:#e99db6}
+.contact-section .eyebrow{color:#8e244f}
+.contact-section h2 em{color:#8e244f}
+.contact-section>p:not(.eyebrow){color:#65384e}
+.site-footer{background:#321326;color:#fff5f7}
+.site-footer .wordmark span{color:#f08eae}
+.site-footer p{color:#ecc9d5}
+.site-footer>span{color:#d6a9ba}
+.site-footer .footer-links{color:#f5dce5}
+.site-footer .footer-links a:hover{color:#ff9fbd}
+.overlay{background:rgba(50,19,38,.62)}
+.bag-drawer,.product-modal{background:#fff9fa}
+.drawer-head{border-bottom-color:#e8bdcc}
+.drawer-head h3{color:#321326}
+.bag-row{border-bottom-color:#efd5de}
+.bag-row small{color:#795c6c}
+.remove-item{color:#b52e67}
+.drawer-foot{border-top-color:#e8bdcc}
+.drawer-foot p{color:#795c6c}
+.modal-copy>p:not(.eyebrow){color:#795c6c}
+.modal-price{color:#b52e67}
+.enquiry-form label{color:#684258}
+.enquiry-form input,.enquiry-form textarea{border-color:#e8bdcc;background:#fffdfd;color:#351b2b}
+.enquiry-form input::placeholder,.enquiry-form textarea::placeholder{color:#a47d8e}
+.enquiry-form input:focus,.enquiry-form textarea:focus{border-color:#d63f78;box-shadow:0 0 0 3px rgba(214,63,120,.16)}
+.enquiry-form>p{color:#795c6c}
+.toast{background:#321326;box-shadow:0 10px 36px rgba(50,19,38,.28)}
+@media(max-width:620px){
+  .mobile-nav{background:#fff3f6}
+  .mobile-nav.open{border-bottom-color:#e8bdcc}
+  .bag-btn{background:#fff7f9}
+  .wish-open{background:#f4cbd8}
+}
