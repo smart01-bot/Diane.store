@@ -31,3 +31,71 @@
   background-position:center!important;
   background-repeat:no-repeat!important;
 }
+
+
+/* Enquiry form — keep labels and fields aligned in the bag drawer */
+.enquiry-form{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  width:100%;
+}
+.enquiry-form label{
+  display:block;
+  margin:3px 0 -4px;
+  color:#625b52;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.04em;
+  line-height:1.4;
+}
+.enquiry-form input,
+.enquiry-form textarea{
+  display:block;
+  width:100%;
+  min-width:0;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--white);
+  color:var(--ink);
+  padding:11px 12px;
+  font:400 12px/1.5 var(--sans);
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.enquiry-form input{
+  min-height:42px;
+}
+.enquiry-form textarea{
+  min-height:82px;
+  resize:vertical;
+}
+.enquiry-form input::placeholder,
+.enquiry-form textarea::placeholder{
+  color:#a49b90;
+  opacity:1;
+}
+.enquiry-form input:focus,
+.enquiry-form textarea:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 2px rgba(183,138,82,.12);
+}
+.enquiry-form>p{
+  margin:3px 0 2px;
+  font-size:10px;
+  line-height:1.5;
+  color:var(--muted);
+}
+.enquiry-form .full-button{
+  margin-top:3px;
+  min-height:46px;
+}
+.enquiry-form .form-status{
+  min-height:0;
+  margin:0;
+}
+@media(max-width:620px){
+  .enquiry-form{gap:7px}
+  .enquiry-form input{min-height:44px}
+  .enquiry-form textarea{min-height:76px}
+}
