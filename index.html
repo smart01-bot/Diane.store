@@ -1,13 +1,13 @@
 ---
 layout: default
 title: Jewellery, with feeling
-description: Discover thoughtfully selected jewellery at Diane. Browse necklaces, bracelets, rings and earrings, then contact the seller to order.
+description: Discover thoughtfully selected jewellery at DC Luxe. Browse necklaces, bracelets, rings and earrings, then contact the seller to order.
 ---
 <section class="hero" aria-labelledby="hero-title"><div class="hero-copy">
-<p class="eyebrow">THE DIANE EDIT · EVERYDAY TREASURES</p><h1 id="hero-title">Jewellery that<br><em>feels like you.</em></h1>
+<p class="eyebrow">THE DC LUXE EDIT · EVERYDAY TREASURES</p><h1 id="hero-title">Jewellery that<br><em>feels like you.</em></h1>
 <p class="hero-description">{{ site.data.site.description }}</p><a class="dark-button" href="#shop">Explore the collection <span aria-hidden="true">↗</span></a>
 <div class="hero-foot"><span>01 / THE COLLECTION</span><span>THOUGHTFULLY SELECTED</span></div></div>
-<div class="hero-art"><div class="hero-image" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:100% 25%" role="img" aria-label="Golden teardrop necklace"></div>
+<div class="hero-art"><div class="hero-image" role="img" aria-label="Soft champagne satin texture"></div>
 <div class="hero-stamp" aria-label="Made to shine your way"><span>made to</span><strong>shine</strong><span>your way</span></div><div class="hero-caption">THE ART OF THE LITTLE THINGS</div></div></section>
 <section class="intro-strip" aria-label="Diane collection message"><span aria-hidden="true">✳</span><p>Pieces to keep close. Styles to make your own.</p><span aria-hidden="true">✳</span></section>
 <section class="shop-section" id="shop" aria-labelledby="shop-title"><div class="section-top"><div><p class="eyebrow">THE COLLECTION</p><h2 id="shop-title">Find your <em>favourite.</em></h2></div><p class="section-note">Browse the edit, save the pieces you love, and send your enquiry straight to the seller.</p></div>
@@ -21,8 +21,8 @@ description: Discover thoughtfully selected jewellery at Diane. Browse necklaces
 <button class="product-photo" type="button" data-view="{{ product.id }}" aria-label="View {{ product.name | escape }}" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:{{ product.position }}"><span class="photo-cta" aria-hidden="true">VIEW PIECE ↗</span></button>
 <div class="product-info"><span class="product-category">{{ product.category | escape }}</span><h3 class="product-name">{{ product.name | escape }}</h3><div class="product-meta"><span class="price-label">{{ product.availability | default: "Ask for availability" | escape }}</span><button class="save-piece" type="button" data-wish="{{ product.id }}" aria-label="Save {{ product.name | escape }}" aria-pressed="false">♡</button><button class="quick-add" type="button" data-add="{{ product.id }}" aria-label="Add {{ product.name | escape }} to your enquiry bag">Add to bag +</button></div></div></article>{% endfor %}</div>
 <div class="no-results" id="no-results" hidden>No pieces found. Try another search or category.</div><noscript><p class="no-results">The catalogue is visible above. Enable JavaScript to use filters, product details and the enquiry bag.</p></noscript></section>
-<section class="story-section" id="story" aria-labelledby="story-title"><div class="story-image" style="background-image:url('{{ '/assets/images/products-sprite.webp' | relative_url }}');background-position:66.667% 0%" role="img" aria-label="Pearl blossom necklace"></div>
-<div class="story-copy"><p class="eyebrow">A NOTE FROM DIANE</p><h2 id="story-title">It’s the little<br><em>things that stay.</em></h2><p>Jewellery is more than something you wear. It can hold a memory, mark a moment, or simply make an ordinary day feel like yours. Explore the collection and find a piece that speaks to you.</p><a href="#shop" class="text-link">Discover the edit <span aria-hidden="true">↗</span></a></div></section>
+<section class="story-section" id="story" aria-labelledby="story-title"><div class="story-image" role="img" aria-label="Champagne satin texture"></div>
+<div class="story-copy"><p class="eyebrow">THE DC LUXE STORY</p><h2 id="story-title">It’s the little<br><em>things that stay.</em></h2><p>Jewellery is more than something you wear. It can hold a memory, mark a moment, or simply make an ordinary day feel like yours. Explore the collection and find a piece that speaks to you.</p><a href="#shop" class="text-link">Discover the edit <span aria-hidden="true">↗</span></a></div></section>
 <section class="contact-section" id="contact" aria-labelledby="contact-title"><p class="eyebrow">LET’S FIND YOUR PIECE</p><h2 id="contact-title">Something caught<br><em>your eye?</em></h2><p>Send an enquiry about a piece or a selection of favourites. The seller will help with availability, pricing and delivery details.</p><button class="dark-button" id="contact-button" type="button">Contact the seller <span aria-hidden="true">↗</span></button></section>
 <div class="overlay" id="overlay" hidden></div>
 <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-title" aria-hidden="true" inert><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3 id="bag-title">Your bag <span id="drawer-count">(0)</span></h3></div><button class="close-btn" id="bag-close" type="button" aria-label="Close bag">×</button></div>
