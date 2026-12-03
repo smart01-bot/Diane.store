@@ -1,10 +1,11 @@
 # DC Luxe — Diane.store
 
-Responsive jewellery catalogue built with **Jekyll, Liquid, YAML and vanilla JavaScript** for GitHub Pages. This is an enquiry storefront, not an online checkout.
+Responsive jewellery catalogue built with **plain HTML, CSS and vanilla JavaScript** for GitHub Pages. There is no build step: GitHub serves the files as they are (`.nojekyll` turns Jekyll off). This is an enquiry storefront, not an online checkout.
 
 ## Features
 - Responsive neutral champagne, ivory and gold design
-- Product catalogue generated from `_data/products.yml`
+- Product catalogue written directly in `index.html`
+- English / Swahili switch (`assets/js/i18n.js`)
 - Category filters, live search and result counts
 - Product detail dialog and persistent enquiry bag
 - Enquiry form with delivery area and optional notes
@@ -12,17 +13,36 @@ Responsive jewellery catalogue built with **Jekyll, Liquid, YAML and vanilla Jav
 - Keyboard-accessible dialogs and Escape-to-close
 - Optimized product photography in a 4 × 5 WebP sprite
 
-## Updates
-Edit `_data/products.yml` for product names, categories and descriptions. Images are arranged in numbered tiles in `assets/images/products-sprite.webp`. Set the seller's WhatsApp number in `_data/site.yml` using digits only and including the country code (Tanzania: start with `255`). Leave it blank until the correct number is confirmed; the site copies the enquiry instead of opening an unverified chat.
+## Editing products
 
-## Jekyll structure
-- `_config.yml` — GitHub Pages settings and project `baseurl`
-- `_layouts/default.html` — shared page shell and product data bridge
-- `_includes/header.html`, `_includes/footer.html` — reusable site chrome
-- `_data/site.yml` — brand/contact settings
-- `_data/products.yml` — product catalogue
-- `index.html` — storefront rendered with Liquid
-- `assets/css/style.css`, `assets/js/app.js` — styling and interactions
+Each product lives in **two places in `index.html`**, and both must match:
+
+1. **The card** — an `<article class="product-card" ... data-product-id="N">` block inside the shop grid. It holds the name, category, photo position and the words people can search for (`data-search`).
+2. **The data entry** — an object with the same `"id": N` in the `window.DIANE_PRODUCTS = [...]` list near the end of the page. The popup, enquiry bag, wishlist and WhatsApp messages read from here, including `descriptionSw` for the Swahili description.
+
+To add a product, copy an existing card and its data entry, give both the next `id`, and change the text. Optional fields in the data entry (leave as `""` when unknown):
+- `price` — shown as written, e.g. `From TSh 25,000`. Empty shows "Price on request".
+- `material`, `dimensions` — listed in the popup.
+- `availability` with `"availabilitySet": true` — also shown as a badge on the photo. Only use a status the seller has confirmed (`In stock`, `Limited availability`, `Out of stock`, `Ask for availability`).
+
+Price and stock also show on the card, so set them there too:
+- Price: inside the card, change `<span class="price-label"><span data-i18n="avail.Ask for availability">Ask for availability</span></span>` to `<span class="price-label has-price">TSh 40,000</span>`.
+- Stock badge: put `<span class="stock-badge" data-i18n="avail.In stock">In stock</span>` first inside the card's `product-photo` button. For out of stock use `class="stock-badge is-out"` and `avail.Out of stock`.
+
+Photos are tiles in the 4 × 5 sprite `assets/images/products-sprite.webp`; `position` / `background-position` picks the tile (columns 0%, 33.333%, 66.667%, 100%; rows 0%, 25%, 50%, 75%, 100%).
+
+The seller's WhatsApp number is the `data-whatsapp` attribute on `<body>`: digits only with the country code (Tanzania starts with `255`). Leave it empty to make the site copy the enquiry instead of opening WhatsApp.
+
+Interface text for both languages is in `assets/js/i18n.js`. Elements with `data-sw="..."` carry their own Swahili text.
+
+## File structure
+- `index.html` — the whole storefront, including product cards and product data
+- `assets/css/style.css` — styling
+- `assets/js/i18n.js` — English / Swahili text and the language switch
+- `assets/js/app.js` — filters, search, popup, wishlist, enquiry bag, WhatsApp
+- `tools/` — photo framing script and source sprite (not used by the page)
+
+After changing CSS or JS, bump the `?v=` number on its `<link>` / `<script>` tag in `index.html` so browsers fetch the new file.
 
 ## Deploy
 GitHub **Settings → Pages → Deploy from a branch → main → /(root)**. Site URL: `https://smart01-bot.github.io/Diane.store/`.
@@ -31,31 +51,28 @@ GitHub **Settings → Pages → Deploy from a branch → main → /(root)**. Sit
 
 - Customer wishlist with add/remove controls; saved locally in the visitor's browser using localStorage. It is device/browser-specific and is not synced between devices.
 - Catalogue sorting: featured order, name A–Z, name Z–A, and category.
-- Optional per-product fields in `_data/products.yml`, shown only when filled in:
+- Optional per-product fields (see Editing products), shown only when filled in:
   - `price` — shown as written, e.g. `From TSh 25,000` or `TSh 40,000`. Without it the card shows availability and the popup says "Price on request".
-  - `material` and `dimensions` — listed in the product popup (use `dimensions`, not `size`: `size` is a reserved word in Liquid).
+  - `material` and `dimensions` — listed in the product popup.
   - `availability` — when set, also appears as a badge on the photo (labels containing "Out" are styled as unavailable).
 - Product popup: larger photo with tap/click zoom, details, Save, an "Ask about this piece on WhatsApp" link with the piece name filled in, and four related pieces.
-- A floating WhatsApp button (hidden while a panel is open) appears when `whatsapp` is set in `_data/site.yml`.
+- A floating WhatsApp button (hidden while a panel is open) appears when `data-whatsapp` is set on `<body>`.
 - "Add to bag" is worded as an enquiry list ("Add to enquiry"), since there is no checkout.
 - Phones: the filter bar stays pinned under the header, and a "Larger photos" toggle switches to one piece per row (remembered per browser).
 - Product photos fade in once loaded; the enquiry button pulses when a piece is added; empty searches suggest categories.
 - Photo framing: `tools/frame_sprite.py` rebuilds `assets/images/products-sprite.webp` from `tools/products-sprite-source.webp` so every tile is filled (near-square photos are cropped; wide or tall ones sit whole on a soft blurred backdrop). Re-run it after replacing tiles in the source sprite (`pip install pillow`).
-- Product availability copy can be maintained per item in `_data/products.yml` with an optional `availability` field. Example values include `In stock`, `Limited availability`, `Out of stock`, or `Ask for availability`. Only use a status that the seller has verified. If omitted, the storefront displays `Ask for availability`.
-- The product data bridge exposes the availability field to the browser. Existing product entries do not claim stock counts or variants.
+- Existing product entries do not claim stock counts or variants; without a confirmed status the storefront shows `Ask for availability`.
 
-## Local preview and build check
+## Local preview
 
-Install Ruby and Jekyll, then run:
+No install needed. Serve the folder's parent so the `/Diane.store/` path matches GitHub Pages, for example:
 
 ```sh
-gem install jekyll
-jekyll build --baseurl "/Diane.store"
-jekyll serve --baseurl "/Diane.store"
+python -m http.server 8000
 ```
 
-A GitHub Actions workflow builds the site for pull requests and pushes to `main`.
+then open `http://localhost:8000/Diane.store/`. Opening `index.html` directly also works, since all paths are relative.
 
 ## Commerce capabilities and boundaries
 
-The current site remains an enquiry-based catalogue. The wishlist and enquiry bag are browser-local conveniences, not a customer account or order database. Do not collect card details in static pages. A production checkout requires a payment provider integration and a trusted server-side endpoint/webhook; order tracking and verified customer reviews also require persistent backend storage. Product options can be added as structured YAML data once the seller confirms the actual options for each item.
+The current site remains an enquiry-based catalogue. The wishlist and enquiry bag are browser-local conveniences, not a customer account or order database. Do not collect card details in static pages. A production checkout requires a payment provider integration and a trusted server-side endpoint/webhook; order tracking and verified customer reviews also require persistent backend storage. Product options can be added to the product data once the seller confirms the actual options for each item.
