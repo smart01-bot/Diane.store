@@ -13,13 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261203-fixes-1">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=20261203-polish-1">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-whatsapp="{{ site.data.site.whatsapp | escape }}" data-baseurl="{{ site.baseurl | escape }}">
   {% include header.html %}
   <main id="main-content">{{ content }}</main>
   {% include footer.html %}
+  {% if site.data.site.whatsapp != blank %}<a class="wa-float" id="wa-float" href="https://wa.me/{{ site.data.site.whatsapp | escape }}?text={{ 'Hello, I would like to ask about your jewellery.' | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with DC Luxe on WhatsApp (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 8.6c.2-.5.6-.5.9-.5l.6 1.4-.6.8c.5 1 1.3 1.8 2.4 2.4l.8-.6 1.4.6c0 .3 0 .7-.5.9-1.6.8-5.4-2.6-5-5z"/></svg><span>Chat on WhatsApp</span></a>{% endif %}
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script>
     window.DIANE_PRODUCTS = [
@@ -32,11 +33,15 @@
         "position": {{ product.position | default: "center" | jsonify }},
         "description": {{ product.description | jsonify }},
         "imageAlt": {{ product.image_alt | jsonify }},
-        "availability": {{ product.availability | default: "Ask for availability" | jsonify }}
+        "availability": {{ product.availability | default: "Ask for availability" | jsonify }},
+        "availabilitySet": {% if product.availability %}true{% else %}false{% endif %},
+        "price": {{ product.price | default: "" | jsonify }},
+        "material": {{ product.material | default: "" | jsonify }},
+        "dimensions": {{ product.dimensions | default: "" | jsonify }}
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ];
   </script>
-  <script src="{{ '/assets/js/app.js' | relative_url }}?v=20261203-fixes-1" defer></script>
+  <script src="{{ '/assets/js/app.js' | relative_url }}?v=20261203-polish-1" defer></script>
 </body>
 </html>

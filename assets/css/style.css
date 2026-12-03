@@ -122,3 +122,98 @@
   .hero-stamp{width:76px;height:76px;right:6%;bottom:4%}
 }
 @media(max-width:360px){.wordmark{font-size:24px}.hero h1{font-size:40px}}
+
+/* ===== Polish pass: photos, prices, WhatsApp, product popup, phone browsing ===== */
+
+/* Photos fade in once the sprite has loaded; a soft shimmer holds the space. */
+@keyframes shimmer{0%{background-position:-180% 0}100%{background-position:280% 0}}
+@keyframes photo-in{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+.js .product-grid:not(.photos-ready) .product-photo{background-image:linear-gradient(100deg,#eee9e1 30%,#f7f3ed 50%,#eee9e1 70%)!important;background-size:220% 100%!important;animation:shimmer 1.4s linear infinite}
+.product-grid.photos-ready .product-photo{animation:photo-in .5s ease both}
+.product-photo{transition:transform .35s ease,box-shadow .35s ease}
+.product-card:hover .product-photo{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(43,32,20,.45)}
+
+/* Stock and price */
+.stock-badge{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;background:rgba(255,253,250,.94);color:#4d6b45;font-size:9px;font-weight:600;letter-spacing:.06em}
+.stock-badge.is-out{color:#8a4b3c}
+.price-label.has-price{font-size:12px;font-weight:600;color:var(--ink)}
+.results-note{white-space:nowrap}
+
+/* Product popup: bigger photo, zoom, details, WhatsApp, related pieces */
+.product-modal{width:min(1000px,calc(100% - 30px));grid-template-columns:1.1fr 1fr;max-height:92dvh;overflow:auto;border-radius:18px}
+.modal-image{position:relative;display:block;width:100%;min-height:0;aspect-ratio:1;padding:0;border:0;overflow:hidden;background:#eee9e1!important;cursor:zoom-in;position:sticky;top:0;align-self:start}
+.modal-image.zoomed{cursor:zoom-out}
+.modal-zoom{position:absolute;inset:0;background-size:400% 500%;background-repeat:no-repeat;transition:transform .3s ease}
+.modal-image.zoomed .modal-zoom{transform:scale(2.3)}
+.zoom-hint{position:absolute;left:14px;bottom:14px;padding:6px 11px;border-radius:999px;background:rgba(255,253,250,.92);font-size:10px;letter-spacing:.04em;color:var(--ink);pointer-events:none}
+.modal-copy{padding:48px 38px 36px;align-self:start}
+.modal-copy>p#modal-description{font-size:13px;line-height:1.7}
+.modal-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:22px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+.modal-specs dt{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#a18d76}
+.modal-specs dd{margin:3px 0 0;font-size:12px;color:var(--ink)}
+.modal-price{font-size:15px;font-weight:600;color:var(--ink);margin:22px 0 18px}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.modal-wish{border:1px solid #cfc7bc;background:transparent;border-radius:2px;padding:0 18px;font-size:11px;color:var(--ink);transition:border-color .2s,color .2s}
+.modal-wish:hover,.modal-wish[aria-pressed="true"]{border-color:var(--gold);color:#80603c}
+.whatsapp-link{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-size:12px;color:#1f7a45;font-weight:600}
+.whatsapp-link svg,.wa-float svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.whatsapp-link:hover{text-decoration:underline}
+.modal-related{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.related-item{border:0;background:none;padding:0;text-align:left;cursor:pointer}
+.related-photo{display:block;aspect-ratio:1;border-radius:10px;background-size:400% 500%;background-repeat:no-repeat;transition:transform .2s}
+.related-item:hover .related-photo{transform:translateY(-2px)}
+.related-name{display:block;margin-top:6px;font-size:10px;line-height:1.3;color:var(--muted)}
+
+/* Floating WhatsApp button */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:30;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#1f7a45;color:#fff;font-size:12px;font-weight:600;box-shadow:0 14px 30px -14px rgba(20,60,35,.7);transition:transform .2s,background .2s}
+.wa-float:hover{background:#196639;transform:translateY(-2px)}
+.wa-float svg{width:20px;height:20px}
+body.panel-open .wa-float{opacity:0;pointer-events:none}
+
+/* "Added" feedback on the enquiry button */
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(1)}}
+.bag-btn.bump{animation:bump .45s ease}
+.bag-btn.bump .count{background:var(--gold)}
+
+/* Friendlier empty state */
+.no-results{padding:56px 20px}
+.no-results-title{font:500 24px/1.2 var(--serif);color:var(--ink);margin-bottom:6px}
+.no-results p{font-size:12px}
+.no-results-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{border:1px solid #cfc7bc;background:transparent;border-radius:999px;padding:8px 14px;font-size:11px;color:var(--ink);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--gold);color:#80603c}
+.chip-clear{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip-clear:hover{color:#fff;background:#554638}
+
+/* Filters stay in reach while browsing */
+.shop-controls{position:sticky;top:78px;z-index:15;background:var(--paper);padding-top:12px}
+.grid-toggle{display:none}
+
+@media(max-width:900px){.product-modal{grid-template-columns:1fr}.modal-image{position:relative;aspect-ratio:1.15}}
+@media(max-width:620px){
+  .shop-controls{top:66px;gap:10px;padding-top:10px;margin-inline:-20px;padding-inline:20px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;gap:18px}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex-shrink:0;white-space:nowrap}
+  .results-line{gap:10px}
+  .results-note{display:none}
+  .grid-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfc7bc;background:transparent;border-radius:999px;padding:6px 11px;font-size:10px;letter-spacing:.04em;color:var(--ink)}
+  .grid-toggle-icon{width:12px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/5px 5px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/5px 5px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/5px 5px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/5px 5px no-repeat}
+  .grid-toggle[aria-pressed="true"] .grid-toggle-icon{background:linear-gradient(currentColor,currentColor) 0 0/12px 5px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/12px 5px no-repeat}
+  .product-grid.is-single{grid-template-columns:1fr;gap:34px}
+  .product-grid.is-single .product-name{font-size:20px}
+  .product-modal{width:100%;max-height:94dvh;top:auto;bottom:0;left:0;transform:translateY(16px);border-radius:18px 18px 0 0}
+  .product-modal.open{transform:none}
+  .modal-image{aspect-ratio:1}
+  .modal-copy{padding:22px 22px 30px}
+  .related-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .wa-float{right:16px;bottom:16px;padding:14px;border-radius:50%}
+  .wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .toast{bottom:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .product-grid:not(.photos-ready) .product-photo,.product-grid.photos-ready .product-photo,.bag-btn.bump{animation:none}
+  .modal-zoom,.product-photo{transition:none}
+}
+.modal-specs[hidden],.whatsapp-link[hidden],.modal-related[hidden],.no-results[hidden]{display:none!important}

@@ -31,6 +31,16 @@ GitHub **Settings → Pages → Deploy from a branch → main → /(root)**. Sit
 
 - Customer wishlist with add/remove controls; saved locally in the visitor's browser using localStorage. It is device/browser-specific and is not synced between devices.
 - Catalogue sorting: featured order, name A–Z, name Z–A, and category.
+- Optional per-product fields in `_data/products.yml`, shown only when filled in:
+  - `price` — shown as written, e.g. `From TSh 25,000` or `TSh 40,000`. Without it the card shows availability and the popup says "Price on request".
+  - `material` and `dimensions` — listed in the product popup (use `dimensions`, not `size`: `size` is a reserved word in Liquid).
+  - `availability` — when set, also appears as a badge on the photo (labels containing "Out" are styled as unavailable).
+- Product popup: larger photo with tap/click zoom, details, Save, an "Ask about this piece on WhatsApp" link with the piece name filled in, and four related pieces.
+- A floating WhatsApp button (hidden while a panel is open) appears when `whatsapp` is set in `_data/site.yml`.
+- "Add to bag" is worded as an enquiry list ("Add to enquiry"), since there is no checkout.
+- Phones: the filter bar stays pinned under the header, and a "Larger photos" toggle switches to one piece per row (remembered per browser).
+- Product photos fade in once loaded; the enquiry button pulses when a piece is added; empty searches suggest categories.
+- Photo framing: `tools/frame_sprite.py` rebuilds `assets/images/products-sprite.webp` from `tools/products-sprite-source.webp` so every tile is filled (near-square photos are cropped; wide or tall ones sit whole on a soft blurred backdrop). Re-run it after replacing tiles in the source sprite (`pip install pillow`).
 - Product availability copy can be maintained per item in `_data/products.yml` with an optional `availability` field. Example values include `In stock`, `Limited availability`, `Out of stock`, or `Ask for availability`. Only use a status that the seller has verified. If omitted, the storefront displays `Ask for availability`.
 - The product data bridge exposes the availability field to the browser. Existing product entries do not claim stock counts or variants.
 
