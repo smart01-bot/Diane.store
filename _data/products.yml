@@ -4,6 +4,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "0.000% 0%"
   description: "A layered gold-tone band with sun, moon and star details and a soft pearl accent."
+  description_sw: "Pete ya rangi ya dhahabu yenye tabaka, iliyopambwa kwa jua, mwezi na nyota pamoja na lulu laini."
   image_alt: "Celestial Gold Ring — A layered gold-tone band with sun, moon and star details and a soft pearl accent."
 - id: 2
   name: "Gold Link Bracelet Set"
@@ -11,6 +12,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "33.333% 0%"
   description: "Textured gold-tone link bracelets with engraved plates, shown as a matching set."
+  description_sw: "Bangili za mnyororo za rangi ya dhahabu zenye vibao vilivyochongwa, zikiwa seti inayoendana."
   image_alt: "Gold Link Bracelet Set — Textured gold-tone link bracelets with engraved plates, shown as a matching set."
 - id: 3
   name: "Pearl Blossom Necklace"
@@ -18,6 +20,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "66.667% 0%"
   description: "A fine gold-tone chain dotted with little pearl flowers for a soft, delicate look."
+  description_sw: "Mkufu mwembamba wa rangi ya dhahabu wenye maua madogo ya lulu kwa mwonekano laini na maridadi."
   image_alt: "Pearl Blossom Necklace — A fine gold-tone chain dotted with little pearl flowers for a soft, delicate look."
 - id: 4
   name: "Silver Link Bracelet"
@@ -25,6 +28,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "100.000% 0%"
   description: "A polished silver-tone link bracelet, presented in its own gift box."
+  description_sw: "Bangili ya mnyororo ya rangi ya fedha iliyong'arishwa, ikiwa ndani ya kisanduku chake cha zawadi."
   image_alt: "Silver Link Bracelet — A polished silver-tone link bracelet, presented in its own gift box."
 - id: 5
   name: "Silver Mesh Bracelet"
@@ -32,6 +36,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "0.000% 25%"
   description: "A woven silver-tone mesh bracelet with a bold, modern texture."
+  description_sw: "Bangili ya fedha iliyofumwa kama wavu, yenye muundo imara na wa kisasa."
   image_alt: "Silver Mesh Bracelet — A woven silver-tone mesh bracelet with a bold, modern texture."
 - id: 6
   name: "Silver Bar Necklace"
@@ -39,6 +44,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "33.333% 25%"
   description: "A slim silver-tone bar pendant on a fine chain for a clean, minimal style."
+  description_sw: "Kidani chembamba cha fedha chenye umbo la kibao kwenye mnyororo mwembamba, kwa mtindo safi na rahisi."
   image_alt: "Silver Bar Necklace — A slim silver-tone bar pendant on a fine chain for a clean, minimal style."
 - id: 7
   name: "Black Chain Bracelet"
@@ -46,6 +52,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "66.667% 25%"
   description: "A sleek black chain bracelet with a bold, modern profile."
+  description_sw: "Bangili maridadi ya mnyororo mweusi yenye mwonekano imara na wa kisasa."
   image_alt: "Black Chain Bracelet — A sleek black chain bracelet with a bold, modern profile."
 - id: 8
   name: "Golden Teardrop Necklace"
@@ -53,6 +60,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "100.000% 25%"
   description: "A minimal teardrop pendant with a smooth golden finish."
+  description_sw: "Kidani rahisi chenye umbo la tone la maji na mng'ao laini wa dhahabu."
   image_alt: "Golden Teardrop Necklace — A minimal teardrop pendant with a smooth golden finish."
 - id: 9
   name: "Gold Bow Necklace"
@@ -60,6 +68,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "0.000% 50%"
   description: "A dainty gold-tone necklace with a delicate bow-style pendant."
+  description_sw: "Mkufu mwembamba wa rangi ya dhahabu wenye kidani maridadi cha umbo la utepe."
   image_alt: "Gold Bow Necklace — A dainty gold-tone necklace with a delicate bow-style pendant."
 - id: 10
   name: "Gold Link Bracelet"
@@ -67,6 +76,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "33.333% 50%"
   description: "A warm gold-tone link bracelet with a polished, timeless feel."
+  description_sw: "Bangili ya mnyororo ya rangi ya dhahabu iliyong'arishwa, yenye mvuto usiopitwa na wakati."
   image_alt: "Gold Link Bracelet — A warm gold-tone link bracelet with a polished, timeless feel."
 - id: 11
   name: "Linked Heart Necklace"
@@ -74,6 +84,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "66.667% 50%"
   description: "A dainty double-heart pendant with sparkling detail on a fine gold-tone chain."
+  description_sw: "Kidani cha mioyo miwili iliyoshikana chenye vito vinavyong'aa, kwenye mnyororo mwembamba wa rangi ya dhahabu."
   image_alt: "Linked Heart Necklace — A dainty double-heart pendant with sparkling detail on a fine gold-tone chain."
 - id: 12
   name: "Ivory Gem Earrings"
@@ -81,6 +92,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "100.000% 50%"
   description: "Soft ivory stones framed with sparkling crystals and a gold-tone edge."
+  description_sw: "Mawe laini ya rangi ya pembe yaliyozungukwa na vito vinavyong'aa na ukingo wa rangi ya dhahabu."
   image_alt: "Ivory Gem Earrings — Soft ivory stones framed with sparkling crystals and a gold-tone edge."
 - id: 13
   name: "Pink Swan Necklace"
@@ -88,6 +100,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "0.000% 75%"
   description: "A swan pendant set with pink crystals on a gold-tone chain."
+  description_sw: "Kidani cha bata maji kilichopambwa kwa vito vya waridi, kwenye mnyororo wa rangi ya dhahabu."
   image_alt: "Pink Swan Necklace — A swan pendant set with pink crystals on a gold-tone chain."
 - id: 14
   name: "Midnight Leaf Earrings"
@@ -95,6 +108,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "33.333% 75%"
   description: "Dark leaf-shaped stud earrings in a bold, elegant design."
+  description_sw: "Hereni za kubana zenye umbo la jani, rangi nzito, kwa muundo imara na wa kifahari."
   image_alt: "Midnight Leaf Earrings — Dark leaf-shaped stud earrings in a bold, elegant design."
 - id: 15
   name: "Gold Lariat Necklace"
@@ -102,6 +116,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "66.667% 75%"
   description: "A gold-tone drop necklace with a geometric pendant and a long bar."
+  description_sw: "Mkufu unaoning'inia wa rangi ya dhahabu wenye kidani cha umbo la kijiometri na kibao kirefu."
   image_alt: "Gold Lariat Necklace — A gold-tone drop necklace with a geometric pendant and a long bar."
 - id: 16
   name: "Crystal Bloom Earrings"
@@ -109,6 +124,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "100.000% 75%"
   description: "Sparkling crystal flower earrings that catch the light."
+  description_sw: "Hereni za maua ya vito vinavyong'aa na kunasa mwanga."
   image_alt: "Crystal Bloom Earrings — Sparkling crystal flower earrings that catch the light."
 - id: 17
   name: "Striped Band Bracelet"
@@ -116,6 +132,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "0.000% 100%"
   description: "A black woven bracelet with a bold green and red stripe."
+  description_sw: "Bangili nyeusi iliyofumwa yenye mstari imara wa kijani na mwekundu."
   image_alt: "Striped Band Bracelet — A black woven bracelet with a bold green and red stripe."
 - id: 18
   name: "Pearl Accent Earrings"
@@ -123,6 +140,7 @@
   image: "/assets/images/products-sprite.webp"
   position: "33.333% 100%"
   description: "Gold-tone earrings with a pearl detail for an easy, polished finish."
+  description_sw: "Hereni za rangi ya dhahabu zenye lulu, kwa mwonekano rahisi na nadhifu."
   image_alt: "Pearl Accent Earrings — Gold-tone earrings with a pearl detail for an easy, polished finish."
 - id: 19
   name: "Cherry Drop Necklace"
@@ -130,4 +148,5 @@
   image: "/assets/images/products-sprite.webp"
   position: "66.667% 100%"
   description: "A delicate gold-tone chain with a playful red cherry pendant."
+  description_sw: "Mkufu maridadi wa rangi ya dhahabu wenye kidani cha cheri nyekundu cha kuchangamsha."
   image_alt: "Cherry Drop Necklace — A delicate gold-tone chain with a playful red cherry pendant."

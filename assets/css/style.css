@@ -217,3 +217,10 @@ body.panel-open .wa-float{opacity:0;pointer-events:none}
   .modal-zoom,.product-photo{transition:none}
 }
 .modal-specs[hidden],.whatsapp-link[hidden],.modal-related[hidden],.no-results[hidden]{display:none!important}
+
+/* English / Swahili switch */
+.lang-btn{border:1px solid #cfc7bc;background:transparent;border-radius:30px;padding:8px 12px;font-size:10px;letter-spacing:.06em;color:var(--ink);white-space:nowrap;transition:border-color .2s,color .2s}
+.lang-btn:hover{border-color:var(--gold);color:#80603c}
+@media(max-width:620px){.lang-btn{padding:7px 8px;font-size:9px;min-height:40px}.wordmark{font-size:24px}}
+@media(max-width:380px){.lang-btn{padding:6px 6px;letter-spacing:0}.header-actions{gap:4px}.wordmark{font-size:22px}}
+@media(max-width:420px){.site-header{padding:0 14px}.header-actions{gap:2px}.header-actions .bag-btn{padding:7px 6px}.header-actions .bag-btn .count{margin-left:3px}.header-actions .icon-btn,.header-actions .menu-btn{padding:6px 4px}.lang-btn{margin-left:4px}}

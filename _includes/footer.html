@@ -1,10 +1,10 @@
 <footer class="site-footer">
   <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="DC Luxe home">DC Luxe<span>.</span></a>
-  <p>{{ site.data.site.tagline }}</p>
+  <p data-sw="{{ site.data.site.tagline_sw | escape }}">{{ site.data.site.tagline }}</p>
   <div class="footer-links">
     {% if site.data.site.instagram != blank %}<a href="https://instagram.com/{{ site.data.site.instagram | escape }}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>{% endif %}
-    {% if site.data.site.email != blank %}<a href="mailto:{{ site.data.site.email | escape }}">Email DC Luxe</a>{% endif %}
-    <a href="#shop">Back to collection ↑</a>
+    {% if site.data.site.email != blank %}<a href="mailto:{{ site.data.site.email | escape }}" data-i18n="footer.email">Email DC Luxe</a>{% endif %}
+    <a href="#shop" data-i18n="footer.top">Back to collection ↑</a>
   </div>
   <span>© {{ 'now' | date: '%Y' }} DC LUXE</span>
 </footer>
