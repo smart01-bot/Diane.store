@@ -1,9 +1,9 @@
-# Diane Store
+# DC Luxe — Diane.store
 
 Responsive jewellery catalogue built with **Jekyll, Liquid, YAML and vanilla JavaScript** for GitHub Pages. This is an enquiry storefront, not an online checkout.
 
 ## Features
-- Responsive blush, cream and sage design
+- Responsive neutral champagne, ivory and gold design
 - Product catalogue generated from `_data/products.yml`
 - Category filters, live search and result counts
 - Product detail dialog and persistent enquiry bag

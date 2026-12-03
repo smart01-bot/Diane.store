@@ -4,7 +4,7 @@ const KEY='diane-enquiry-bag-v2', WKEY='diane-wishlist-v1', products=window.DIAN
 const $=s=>document.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
 const drawer=$('#bag-drawer'), wishDrawer=$('#wishlist-drawer'), modal=$('#product-modal'), overlay=$('#overlay');
 let bag=(()=>{try{return [...new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(Number))].map(id=>byId.get(id)).filter(Boolean)}catch(_){return []}})(), wishes=(()=>{try{return [...new Set(JSON.parse(localStorage.getItem(WKEY)||'[]').map(Number))].map(id=>byId.get(id)).filter(Boolean)}catch(_){return []}})(), active=null,lastFocus=null,timer;
-const bg=p=>`background-image:url("${p.image}");background-position:${p.position||'center'}`;
+const bg=p=>`background-image:url('${String(p.image).replace(/['"()\s]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0'))}');background-position:${p.position||'center'}`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(bag.map(p=>p.id)))}catch(_){}}
 
