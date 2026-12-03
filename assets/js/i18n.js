@@ -45,7 +45,7 @@
       'story.link': 'Discover the edit',
       'contact.eyebrow': 'LET’S FIND YOUR PIECE', 'contact.title': 'Something caught<br><em>your eye?</em>',
       'contact.text': 'Send an enquiry about a piece or a selection of favourites. The seller will help with availability, pricing and delivery details.',
-      'contact.button': 'Contact the seller',
+      'contact.button': 'Contact the seller', 'contact.call': 'Or chat on WhatsApp',
       'bag.eyebrow': 'YOUR SELECTION', 'bag.title': 'Your enquiry', 'bag.close': 'Close enquiry',
       'bag.empty': 'Nothing here yet. Add the pieces you’d like to ask about.', 'bag.remove': 'Remove', 'bag.remove.label': 'Remove {name}',
       'form.name': 'Your name *', 'form.name.placeholder': 'e.g. Amina',
@@ -73,7 +73,7 @@
       'wa.list.intro': 'Hello Diane, I’d like to enquire about these pieces:', 'wa.list.none': 'Hello Diane, I’d like to ask about your jewellery.',
       'wa.name': 'Name', 'wa.area': 'Delivery area', 'wa.notes': 'Notes',
       'wa.close': 'Please share the prices, availability and delivery details. Thank you.',
-      'footer.top': 'Back to collection ↑', 'footer.email': 'Email DC Luxe'
+      'footer.top': 'Back to collection ↑'
     },
     sw: {
       'skip': 'Ruka hadi maudhui',
@@ -114,7 +114,7 @@
       'story.link': 'Gundua mkusanyiko',
       'contact.eyebrow': 'TUKUSAIDIE KUPATA KIPANDE CHAKO', 'contact.title': 'Kuna kilichokuvutia<br><em>macho?</em>',
       'contact.text': 'Tuma ulizo kuhusu kipande kimoja au vipendwa vyako. Muuzaji atakusaidia kuhusu upatikanaji, bei na usafirishaji.',
-      'contact.button': 'Wasiliana na muuzaji',
+      'contact.button': 'Wasiliana na muuzaji', 'contact.call': 'Au tuandikie WhatsApp',
       'bag.eyebrow': 'ULIVYOCHAGUA', 'bag.title': 'Maulizo yako', 'bag.close': 'Funga maulizo',
       'bag.empty': 'Bado hakuna kitu. Ongeza vipande unavyotaka kuuliza kuhusu.', 'bag.remove': 'Ondoa', 'bag.remove.label': 'Ondoa {name}',
       'form.name': 'Jina lako *', 'form.name.placeholder': 'mf. Amina',
@@ -142,7 +142,7 @@
       'wa.list.intro': 'Habari Diane, ningependa kuuliza kuhusu vipande hivi:', 'wa.list.none': 'Habari Diane, ningependa kuuliza kuhusu vito vyenu.',
       'wa.name': 'Jina', 'wa.area': 'Eneo la kupelekewa', 'wa.notes': 'Maelezo',
       'wa.close': 'Tafadhali nieleze bei, upatikanaji na utaratibu wa usafirishaji. Asante.',
-      'footer.top': 'Rudi kwenye mkusanyiko ↑', 'footer.email': 'Tuma barua pepe kwa DC Luxe'
+      'footer.top': 'Rudi kwenye mkusanyiko ↑'
     }
   };
   const KEY = 'dcluxe-language';
