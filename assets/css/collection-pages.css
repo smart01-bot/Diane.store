@@ -127,3 +127,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Selected products shown in the men's collection */
+.men-edit-section{width:min(1180px,90vw);margin:65px auto 28px}
+.men-edit-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:28px}
+.men-edit-heading .eyebrow{justify-content:flex-start;margin-bottom:13px}
+.men-edit-heading h2{max-width:620px;margin:0;font:500 clamp(38px,5vw,58px)/1.06 var(--serif);letter-spacing:-.045em;color:#f4eee4}
+.men-edit-heading h2 em{color:#d3ad7d;font-weight:400}
+.men-edit-heading>p{max-width:340px;margin:0 0 5px;color:#bdb6aa;font-size:11px;line-height:1.8}
+.men-edit-controls{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.13)}
+.men-edit-filter{padding:8px 13px;border:1px solid rgba(255,255,255,.2);border-radius:30px;background:transparent;color:#c9c0b3;font-size:10px;transition:background .2s,border-color .2s,color .2s}
+.men-edit-filter:hover,.men-edit-filter.is-active{background:#e7d4bd;color:#29251f;border-color:#e7d4bd}
+.men-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 17px}
+.men-product-card{min-width:0;background:#30332d;border:1px solid rgba(255,255,255,.09);overflow:hidden}
+.men-product-card[hidden]{display:none!important}
+.men-product-photo{width:100%;aspect-ratio:1.13/1;background-size:400% 500%;background-repeat:no-repeat;background-color:#e9e4db}
+.men-product-info{padding:16px 15px 15px}
+.men-product-label{display:inline-block;margin-bottom:8px;padding:5px 7px;background:rgba(211,173,125,.14);color:#d5b58b;font-size:8px;font-weight:700;letter-spacing:.13em}
+.men-product-label.is-unisex{background:rgba(255,255,255,.09);color:#ddd6ca}
+.men-product-category{margin:0;color:#a99c88;font-size:8px;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.men-product-info h3{margin:5px 0 7px;color:#f3eee5;font:500 19px/1.25 var(--serif)}
+.men-product-description{min-height:42px;margin:0;color:#c0b9ad;font-size:10px;line-height:1.65}
+.men-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.11)}
+.men-product-bottom span{color:#b9ad9b;font-size:9px}
+.men-product-bottom a{color:#e0c29b;font-size:8px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.men-product-bottom a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.men-edit-note{margin:18px 0 0;color:#9e988e;text-align:center;font-size:10px;line-height:1.7}
+@media(max-width:900px){.men-edit-heading{display:block}.men-edit-heading>p{margin-top:15px;max-width:500px}.men-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.men-edit-section{width:90vw;margin-top:42px}.men-edit-heading h2{font-size:39px}.men-product-grid{gap:12px}.men-product-info{padding:12px 10px}.men-product-info h3{font-size:16px}.men-product-description{font-size:9px;min-height:58px}.men-product-bottom{align-items:flex-start;flex-direction:column;gap:8px}.men-product-photo{aspect-ratio:1/1}}
