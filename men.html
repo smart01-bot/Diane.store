@@ -66,7 +66,24 @@
         <p data-sw="Baadhi ya bidhaa zilizopo zinafaa kwa mtindo wa wanaume au zinaweza kuvaliwa na mtu yeyote. Bei na upatikanaji huthibitishwa unapoulizia.">Some existing pieces suit a men's edit or can be worn by anyone. Prices and availability are confirmed when you enquire.</p>
       </div>
 
-      <div class="men-edit-controls" role="group" aria-label="Filter men's collection">
+      <div class="collection-category-shell" data-collection-categories data-category-theme="dark">
+      <p class="collection-category-label" data-sw="Vinjari mkusanyiko">Browse the collection</p>
+      <div class="collection-category-tabs" role="tablist" aria-label="Product categories">
+        <button type="button" role="tab" id="men-category-tab-jewellery" aria-controls="men-category-panel-jewellery" aria-selected="true" tabindex="0" class="collection-category-tab is-active" data-category-tab="jewellery">
+          <span class="collection-category-tab-name" data-sw="Vito">Jewellery</span>
+          <span class="collection-category-tab-meta">(6)</span>
+        </button>
+        <button type="button" role="tab" id="men-category-tab-clothing" aria-controls="men-category-panel-clothing" aria-selected="false" tabindex="-1" class="collection-category-tab" data-category-tab="clothing">
+          <span class="collection-category-tab-name" data-sw="Mavazi">Clothing</span>
+          <span class="collection-category-tab-meta">COMING SOON</span>
+        </button>
+        <button type="button" role="tab" id="men-category-tab-perfumes" aria-controls="men-category-panel-perfumes" aria-selected="false" tabindex="-1" class="collection-category-tab" data-category-tab="perfumes">
+          <span class="collection-category-tab-name" data-sw="Manukato">Perfumes</span>
+          <span class="collection-category-tab-meta">COMING SOON</span>
+        </button>
+      </div>
+      <div id="men-category-panel-jewellery" role="tabpanel" aria-labelledby="men-category-tab-jewellery" data-category-panel="jewellery">
+<div class="men-edit-controls" role="group" aria-label="Filter men's collection">
         <button type="button" class="men-edit-filter is-active" data-men-filter="all" aria-pressed="true" data-sw="Bidhaa zote (6)">All pieces (6)</button>
         <button type="button" class="men-edit-filter" data-men-filter="men" aria-pressed="false" data-sw="Chaguo za wanaume (3)">Men's picks (3)</button>
         <button type="button" class="men-edit-filter" data-men-filter="unisex" aria-pressed="false" data-sw="Unisex (3)">Unisex (3)</button>
@@ -159,6 +176,25 @@
       </article>
       </div>
       <p class="men-edit-note" data-sw="Uteuzi huu umetokana na bidhaa zilizopo kwenye katalogi ya DC Luxe. Bidhaa nyingine za wanaume zitaongezwa kadri zitakavyopatikana.">This edit uses products already in the DC Luxe catalogue. More men's styles will be added as they become available.</p>
+      </div>
+      <div id="men-category-panel-clothing" class="category-coming-panel" role="tabpanel" aria-labelledby="men-category-tab-clothing" data-category-panel="clothing" hidden>
+        <div class="category-coming-copy">
+          <p class="category-coming-kicker" data-sw="HATUA INAYOFUATA">THE NEXT CHAPTER</p>
+          <h2 data-sw="Mavazi">Clothing</h2>
+          <p data-sw="Mkusanyiko mpya wa mavazi unaandaliwa. Vinjari vito huku bidhaa za kwanza za mavazi zikiandaliwa.">A new wardrobe edit is in development. Explore the jewellery selection while the first clothing pieces are being prepared.</p>
+          <span class="category-coming-status" data-sw="INAKUJA HIVI KARIBUNI">COMING SOON</span>
+        </div>
+        <div class="category-coming-mark" aria-hidden="true">C</div>
+      </div>
+      <div id="men-category-panel-perfumes" class="category-coming-panel" role="tabpanel" aria-labelledby="men-category-tab-perfumes" data-category-panel="perfumes" hidden>
+        <div class="category-coming-copy">
+          <p class="category-coming-kicker" data-sw="HATUA INAYOFUATA">THE NEXT CHAPTER</p>
+          <h2 data-sw="Manukato">Perfumes</h2>
+          <p data-sw="Tunachagua mkusanyiko maalum wa manukato kwa wanaume. Utaonekana hapa utakapokuwa tayari.">A distinct fragrance selection is being curated for the men's collection. It will appear here when ready.</p>
+          <span class="category-coming-status" data-sw="INAKUJA HIVI KARIBUNI">COMING SOON</span>
+        </div>
+        <div class="category-coming-mark" aria-hidden="true">P</div>
+      </div>
     </section>
     <p class="coming-footnote" data-sw="Bidhaa zaidi za wanaume zinaongezwa hivi karibuni.">More dedicated men's styles are coming soon.</p>
   </main>
@@ -223,6 +259,7 @@
   <script src="assets/js/products.js?v=20261204-shared-catalog"></script>
   <script src="assets/js/i18n.js?v=20261203-lang-5" defer></script>
   <script src="assets/js/men-store.js?v=20261204-checkout-flow" defer></script>
+  <script src="assets/js/collection-categories.js?v=20261204-categories-1" defer></script>
   <script>
     (() => {
       'use strict';

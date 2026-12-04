@@ -22,6 +22,16 @@ Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScr
 - The men's page features Black Chain Bracelet, Silver Mesh Bracelet and Striped Band Bracelet as men's picks; Silver Link Bracelet, Silver Bar Necklace and Gold Link Bracelet as unisex styles. This is a merchandising grouping, not a claim about product sizing or exclusive design.
 - The men's enquiry bag shares `diane-enquiry-bag-v2` with the women's catalogue. WhatsApp is opened only from the men's checkout form, after a customer reviews their selection and supplies delivery details.
 
+## Product categories
+
+Both the women's and men's profiles use the same category framework:
+
+- **Jewellery** — available now. The women's profile shows the existing 19-piece jewellery catalogue; the men's profile shows its current 6-piece men's and unisex selection.
+- **Clothing** — prepared as a coming-soon category on both profiles.
+- **Perfumes** — prepared as a coming-soon category on both profiles.
+
+Category navigation is shared through `assets/js/collection-categories.js`. When new stock arrives, add products to the shared catalogue and the relevant collection page's product panel. The category navigation and coming-soon layout are already in place. Future category panels currently make no claims about products, prices, sizes or stock that have not been supplied.
+
 ## Editing products
 
 Each product lives in **two places in `women.html`**, and both must match:
@@ -53,6 +63,7 @@ Interface text for both languages is in `assets/js/i18n.js`. Elements with `data
 - `assets/js/products.js` — the single shared 19-product catalogue
 - `assets/js/i18n.js` — English / Swahili text and the language switch
 - `assets/js/men-store.js` — men's enquiry bag, shared storage and checkout handoff
+- `assets/js/collection-categories.js` — accessible category tabs and panel switching shared by both profiles
 - `assets/js/app.js` — filters, search, popup, wishlist, enquiry bag, WhatsApp
 - `tools/` — photo framing script and source sprite (not used by the page)
 
