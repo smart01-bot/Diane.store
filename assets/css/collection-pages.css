@@ -58,14 +58,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .collection-footer a:hover{color:var(--gold)}
 /* Men's collection coming-soon page */
 .announcement--dark{background:#20231f}
-.collection-header--dark{background:#252722;border-color:rgba(255,255,255,.1);color:#f4efe6}
+.collection-header--dark{background:#282b28;border-color:rgba(255,255,255,.1);color:#f4efe6}
 .header-back-link{justify-self:center;color:#c5baaa;font-size:9px;font-weight:600;letter-spacing:.15em;transition:color .2s}
 .header-back-link:hover{color:#d4ae7d}
 .language-toggle--dark{border-color:rgba(255,255,255,.28);color:#eee7db}
 .language-toggle--dark:hover{background:rgba(255,255,255,.09);border-color:#d4ae7d;color:#fff}
-.coming-soon-page{min-height:100vh;background:#252722;color:#f4efe6}
+.coming-soon-page{min-height:100vh;background:#282b28;color:#f4efe6}
 .coming-main{width:min(1180px,90vw);margin:0 auto;padding:48px 0 22px}
-.coming-panel{position:relative;display:grid;grid-template-columns:1.1fr .9fr;min-height:560px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 80% 35%,rgba(183,138,82,.14),transparent 34%),linear-gradient(140deg,#343831,#222520 72%)}
+.coming-panel{position:relative;display:grid;grid-template-columns:1.1fr .9fr;min-height:560px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 76% 24%,rgba(183,138,82,.18),transparent 34%),repeating-linear-gradient(132deg,transparent 0 32px,rgba(255,255,255,.025) 33px,transparent 34px 67px),linear-gradient(145deg,#383c36,#20231f 72%)}
 .coming-copy{position:relative;z-index:2;align-self:center;padding:62px 0 62px 7%}
 .eyebrow--light{justify-content:flex-start;color:#d5ad7b}
 .coming-kicker{margin:30px 0 11px;color:#aa9d8b;font-size:9px;font-weight:700;letter-spacing:.23em}
