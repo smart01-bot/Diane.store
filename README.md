@@ -1,6 +1,6 @@
 # DC Luxe — Diane.store
 
-Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScript**. The homepage asks visitors to choose a collection, the existing 19-piece catalogue lives in `women.html`, and `men.html` introduces the men's collection as coming soon. There is no build step; the files are served as-is.
+Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScript**. The homepage asks visitors to choose a collection, the existing 19-piece catalogue is shared by both collections, and `men.html` presents a first men's and unisex edit. There is no build step; the files are served as-is.
 
 ## Features
 - Responsive neutral champagne, ivory and gold design
@@ -17,7 +17,7 @@ Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScr
 
 - `index.html` is the collection-selection page. Visitors choose Women or Men before opening a catalogue.
 - `women.html` contains the existing jewellery catalogue and all current product data.
-- `men.html` is the men's collection page. It currently reuses three men's-leaning products and three unisex products from the shared catalogue, with an enquiry bag and checkout step.
+- `men.html` is the men's collection page. It reuses three men's-leaning products and three unisex products from the shared catalogue, with a shared enquiry bag and checkout step.
 - The collection choice is a shopping preference; the page does not ask for or store a visitor's gender.
 - The men's page features Black Chain Bracelet, Silver Mesh Bracelet and Striped Band Bracelet as men's picks; Silver Link Bracelet, Silver Bar Necklace and Gold Link Bracelet as unisex styles. This is a merchandising grouping, not a claim about product sizing or exclusive design.
 - The men's enquiry bag shares `diane-enquiry-bag-v2` with the women's catalogue. WhatsApp is opened only from the men's checkout form, after a customer reviews their selection and supplies delivery details.
@@ -47,7 +47,7 @@ Interface text for both languages is in `assets/js/i18n.js`. Elements with `data
 ## File structure
 - `index.html` — the collection selection page
 - `women.html` — the existing storefront, product cards and product data
-- `men.html` — the men's coming-soon page
+- `men.html` — the men's and unisex product edit with enquiry checkout
 - `assets/css/collection-pages.css` — the collection selector and coming-soon page styles
 - `assets/css/style.css` — styling
 - `assets/js/products.js` — the single shared 19-product catalogue
@@ -89,4 +89,4 @@ then open `http://localhost:8000/Diane.store/`. Opening `index.html` directly al
 
 ## Commerce capabilities and boundaries
 
-The current site remains an enquiry-based catalogue. The wishlist and enquiry bag are browser-local conveniences, not a customer account or order database. Do not collect card details in static pages. A production checkout requires a payment provider integration and a trusted server-side endpoint/webhook; order tracking and verified customer reviews also require persistent backend storage. Product options can be added to the product data once the seller confirms the actual options for each item.
+The current site remains an enquiry-based catalogue with a customer enquiry checkout, not an online payment checkout. The wishlist and enquiry bag are browser-local conveniences, not a customer account or order database. Do not collect card details in static pages. A production checkout requires a payment provider integration and a trusted server-side endpoint/webhook; order tracking and verified customer reviews also require persistent backend storage. Product options can be added to the product data once the seller confirms the actual options for each item.
