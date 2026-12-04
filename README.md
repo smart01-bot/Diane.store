@@ -17,8 +17,9 @@ Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScr
 
 - `index.html` is the collection-selection page. Visitors choose Women or Men before opening a catalogue.
 - `women.html` contains the existing jewellery catalogue and all current product data.
-- `men.html` is the men's collection landing page while the client prepares its products.
+- `men.html` is the men's collection landing page. It currently reuses three men's-leaning products and three unisex products from the existing catalogue; dedicated men's products can be added as inventory grows.
 - The collection choice is a shopping preference; the page does not ask for or store a visitor's gender.
+- The men's page currently features Black Chain Bracelet, Silver Mesh Bracelet and Striped Band Bracelet as men's picks; Silver Link Bracelet, Silver Bar Necklace and Gold Link Bracelet as unisex styles. This is a merchandising grouping, not a claim about product sizing or exclusive design.
 
 ## Editing products
 
