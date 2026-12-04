@@ -1,10 +1,10 @@
 # DC Luxe — Diane.store
 
-Responsive jewellery catalogue built with **plain HTML, CSS and vanilla JavaScript** for GitHub Pages. There is no build step: GitHub serves the files as they are (`.nojekyll` turns Jekyll off). This is an enquiry storefront, not an online checkout.
+Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScript**. The homepage asks visitors to choose a collection, the existing 19-piece catalogue lives in `women.html`, and `men.html` introduces the men's collection as coming soon. There is no build step; the files are served as-is.
 
 ## Features
 - Responsive neutral champagne, ivory and gold design
-- Product catalogue written directly in `index.html`
+- Product catalogue written directly in `women.html`
 - English / Swahili switch (`assets/js/i18n.js`)
 - Category filters, live search and result counts
 - Product detail dialog and persistent enquiry bag
@@ -13,9 +13,16 @@ Responsive jewellery catalogue built with **plain HTML, CSS and vanilla JavaScri
 - Keyboard-accessible dialogs and Escape-to-close
 - Optimized product photography in a 4 × 5 WebP sprite
 
+## Collections
+
+- `index.html` is the collection-selection page. Visitors choose Women or Men before opening a catalogue.
+- `women.html` contains the existing jewellery catalogue and all current product data.
+- `men.html` is the men's collection landing page while the client prepares its products.
+- The collection choice is a shopping preference; the page does not ask for or store a visitor's gender.
+
 ## Editing products
 
-Each product lives in **two places in `index.html`**, and both must match:
+Each product lives in **two places in `women.html`**, and both must match:
 
 1. **The card** — an `<article class="product-card" ... data-product-id="N">` block inside the shop grid. It holds the name, category, photo position and the words people can search for (`data-search`).
 2. **The data entry** — an object with the same `"id": N` in the `window.DIANE_PRODUCTS = [...]` list near the end of the page. The popup, enquiry bag, wishlist and WhatsApp messages read from here, including `descriptionSw` for the Swahili description.
@@ -36,13 +43,16 @@ The seller's WhatsApp number is the `data-whatsapp` attribute on `<body>`: digit
 Interface text for both languages is in `assets/js/i18n.js`. Elements with `data-sw="..."` carry their own Swahili text.
 
 ## File structure
-- `index.html` — the whole storefront, including product cards and product data
+- `index.html` — the collection selection page
+- `women.html` — the existing storefront, product cards and product data
+- `men.html` — the men's coming-soon page
+- `assets/css/collection-pages.css` — the collection selector and coming-soon page styles
 - `assets/css/style.css` — styling
 - `assets/js/i18n.js` — English / Swahili text and the language switch
 - `assets/js/app.js` — filters, search, popup, wishlist, enquiry bag, WhatsApp
 - `tools/` — photo framing script and source sprite (not used by the page)
 
-After changing CSS or JS, bump the `?v=` number on its `<link>` / `<script>` tag in `index.html` so browsers fetch the new file.
+After changing CSS or JS, bump the `?v=` number on its `<link>` / `<script>` tag in `women.html` so browsers fetch the new file.
 
 ## Deploy
 GitHub **Settings → Pages → Deploy from a branch → main → /(root)**. Site URL: `https://smart01-bot.github.io/Diane.store/`.
