@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const loaderScript = document.currentScript;
-  const catalogueUrl = new URL('../data/products.json?v=20261204-cms-1', loaderScript.src);
+  const catalogueUrl = new URL('../data/products.json?v=20261204-cms-2', loaderScript.src);
 
   function showLoadError(message) {
     const target = document.querySelector('[data-product-grid], #men-product-grid');
@@ -11,7 +11,7 @@
   function loadScript(file) {
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL(file + '?v=20261204-cms-1', loaderScript.src).href;
+      script.src = new URL(file + '?v=20261204-cms-2', loaderScript.src).href;
       script.onload = resolve;
       script.onerror = () => reject(new Error('Could not load ' + file));
       document.body.appendChild(script);
