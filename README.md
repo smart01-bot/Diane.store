@@ -1,10 +1,10 @@
 # DC Luxe — Diane.store
 
-Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScript**. The homepage asks visitors to choose a collection, the existing 19-piece catalogue is shared by both collections, and `men.html` presents a first men's and unisex edit. There is no build step; the files are served as-is.
+Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScript**. The homepage asks visitors to choose a collection, the shared product library currently contains 19 products, and `men.html` presents a first men's and unisex edit. There is no build step; the files are served as-is.
 
 ## Features
 - Responsive neutral champagne, ivory and gold design
-- Shared product catalogue in `assets/js/products.js`, used by both collections
+- Shared product catalogue in `assets/data/products.json`, used by both collections
 - English / Swahili switch (`assets/js/i18n.js`)
 - Category filters, live search and result counts
 - Product detail dialog and persistent enquiry bag
@@ -22,27 +22,38 @@ Responsive jewellery storefront built with **plain HTML, CSS and vanilla JavaScr
 - The men's page features Black Chain Bracelet, Silver Mesh Bracelet and Striped Band Bracelet as men's picks; Silver Link Bracelet, Silver Bar Necklace and Gold Link Bracelet as unisex styles. This is a merchandising grouping, not a claim about product sizing or exclusive design.
 - The men's enquiry bag shares `diane-enquiry-bag-v2` with the women's catalogue. WhatsApp is opened only from the men's checkout form, after a customer reviews their selection and supplies delivery details.
 
-## Editing products
+## Product categories
 
-Each product lives in **two places in `women.html`**, and both must match:
+Both the women's and men's profiles use the same category framework:
 
-1. **The card** — an `<article class="product-card" ... data-product-id="N">` block inside the shop grid. It holds the name, category, photo position and the words people can search for (`data-search`).
-2. **The data entry** — an object with the same `"id": N` in the shared `window.DIANE_PRODUCTS = [...]` list in `assets/js/products.js`. The popup, enquiry bag, wishlist and WhatsApp messages read from here, including `descriptionSw` for the Swahili description.
+- **Jewellery** — available now. The women's profile shows the existing 19-piece jewellery catalogue; the men's profile shows its current 6-piece men's and unisex selection.
+- **Clothing** — prepared as a coming-soon category on both profiles.
+- **Perfumes** — prepared as a coming-soon category on both profiles.
 
-To add a product, copy an existing card and its data entry, give both the next `id`, and change the text. Optional fields in the data entry (leave as `""` when unknown):
-- `price` — shown as written, e.g. `From TSh 25,000`. Empty shows "Price on request".
-- `material`, `dimensions` — listed in the popup.
-- `availability` with `"availabilitySet": true` — also shown as a badge on the photo. Only use a status the seller has confirmed (`In stock`, `Limited availability`, `Out of stock`, `Ask for availability`).
+Category navigation is shared through `assets/js/collection-categories.js`. When new stock arrives, add products to the shared catalogue and the relevant collection page's product panel. The category navigation and coming-soon layout are already in place. Future category panels currently make no claims about products, prices, sizes or stock that have not been supplied.
 
-Price and stock also show on the card, so set them there too:
-- Price: inside the card, change `<span class="price-label"><span data-i18n="avail.Ask for availability">Ask for availability</span></span>` to `<span class="price-label has-price">TSh 40,000</span>`.
-- Stock badge: put `<span class="stock-badge" data-i18n="avail.In stock">In stock</span>` first inside the card's `product-photo` button. For out of stock use `class="stock-badge is-out"` and `avail.Out of stock`.
+## Managing products (owner dashboard)
 
-Photos are tiles in the 4 × 5 sprite `assets/images/products-sprite.webp`; `position` / `background-position` picks the tile (columns 0%, 33.333%, 66.667%, 100%; rows 0%, 25%, 50%, 75%, 100%).
+The owner manages the catalogue through the private Decap CMS interface at:
 
-The seller's WhatsApp number is the `data-whatsapp` attribute on `<body>`: digits only with the country code (Tanzania starts with `255`). Leave it empty to make the site copy the enquiry instead of opening WhatsApp.
+https://smart01-bot.github.io/Diane.store/admin/
 
-Interface text for both languages is in `assets/js/i18n.js`. Elements with `data-sw="..."` carry their own Swahili text.
+After the CMS integration is published, the owner can sign in, open **Product Library → All Products**, then add, edit or remove product records without editing code or opening GitHub.
+
+Each product supports:
+- Product name and photographs (new images upload into assets/images/products/)
+- Product type: Jewellery, Clothing or Perfumes
+- Product category (for example Bracelets, Necklaces, Dresses or Fragrance)
+- Whether it appears in the women's collection
+- Men's collection placement: Not included, Men's pick or Unisex
+- Availability: Ask for availability, In stock, Sold out or Limited availability
+- Price, English and Swahili descriptions, material and dimensions
+
+**Stock behaviour:** sold-out products remain visible with a Sold Out badge, but their enquiry buttons are disabled. Changing the availability back to In stock makes them selectable again. The same product record drives both collection pages.
+
+The product source of truth is assets/data/products.json. The CMS commits changes to the configured GitHub branch. GitHub Pages publishes storefront updates only when the change reaches the branch configured in Settings → Pages (currently main). During CMS testing the dashboard writes to feature/owner-product-dashboard; switch it to main as part of the live release.
+
+The previous static assets/js/products.js file is retained temporarily for rollback and should not be edited while the CMS catalogue is active.
 
 ## File structure
 - `index.html` — the collection selection page
@@ -50,9 +61,11 @@ Interface text for both languages is in `assets/js/i18n.js`. Elements with `data
 - `men.html` — the men's and unisex product edit with enquiry checkout
 - `assets/css/collection-pages.css` — the collection selector and coming-soon page styles
 - `assets/css/style.css` — styling
-- `assets/js/products.js` — the single shared 19-product catalogue
+- `assets/data/products.json` — the single CMS-managed product catalogue
+- `assets/js/catalogue-loader.js` — loads the shared catalogue before storefront scripts
 - `assets/js/i18n.js` — English / Swahili text and the language switch
 - `assets/js/men-store.js` — men's enquiry bag, shared storage and checkout handoff
+- `assets/js/collection-categories.js` — accessible category tabs and panel switching shared by both profiles
 - `assets/js/app.js` — filters, search, popup, wishlist, enquiry bag, WhatsApp
 - `tools/` — photo framing script and source sprite (not used by the page)
 
