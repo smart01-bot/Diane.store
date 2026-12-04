@@ -38,8 +38,86 @@
   };
   const photoStyle = product => {
     const image = String(product.image || 'assets/images/products-sprite.webp').replace(/['"()\s]/g, '');
-    return 'background-image:url("' + image + '");background-position:' + (product.position || 'center');
+    const sprite = image.includes('products-sprite.webp');
+    return 'background-image:url("' + image + '");background-position:' +
+      (sprite ? (product.position || 'center') : '50% 50%') +
+      ';background-size:' + (sprite ? '400% 500%' : 'cover') + ';background-repeat:no-repeat';
   };
+  const isSoldOut = product => ['Sold out','Out of stock'].includes(String(product && product.availability || '').trim());
+  const availabilityLabel = product => translate('avail.' + (product.availability || 'Ask for availability'), product.availability || 'Ask for availability');
+  const activeProductType = () => {
+    const selected = document.querySelector('[data-collection-categories] [data-category-tab][aria-selected="true"]');
+    const slug = selected ? selected.dataset.categoryTab : 'jewellery';
+    return slug === 'clothing' ? 'Clothing' : slug === 'perfumes' ? 'Perfumes' : 'Jewellery';
+  };
+  let placementFilter = 'all';
+
+  function renderMenProducts() {
+    const type = activeProductType();
+    const allForType = products.filter(product => product.menPlacement && product.menPlacement !== 'Not included' &&
+      (product.productType || 'Jewellery') === type);
+    const counts = {
+      all: allForType.length,
+      men: allForType.filter(product => product.menPlacement === "Men's pick").length,
+      unisex: allForType.filter(product => product.menPlacement === 'Unisex').length
+    };
+    const grids = {
+      Jewellery: $('#men-product-grid'),
+      Clothing: $('#men-product-grid-clothing'),
+      Perfumes: $('#men-product-grid-perfumes')
+    };
+    Object.keys(grids).forEach(key => {
+      const grid = grids[key];
+      if (!grid) return;
+      const itemsOfKey = products.filter(product => product.menPlacement && product.menPlacement !== 'Not included' &&
+        (product.productType || 'Jewellery') === key);
+      const items = key === type
+        ? itemsOfKey.filter(product => placementFilter === 'all' ||
+            (placementFilter === 'men' ? product.menPlacement === "Men's pick" : product.menPlacement === 'Unisex'))
+        : itemsOfKey;
+      grid.innerHTML = items.map(product => {
+        const sold = isSoldOut(product);
+        const unisex = product.menPlacement === 'Unisex';
+        const photoBadge = product.availability && product.availability !== 'Ask for availability'
+          ? '<span class="men-stock-badge' + (sold ? ' is-out' : '') + '">' + escapeHtml(availabilityLabel(product)) + '</span>' : '';
+        const price = product.price ? escapeHtml(product.price) : escapeHtml(availabilityLabel(product));
+        const action = sold ? availabilityLabel(product) : (currentLang() === 'sw' ? 'ONGEZA KWENYE MAULIZO +' : 'ADD TO ENQUIRY +');
+        return '<article class="men-product-card" data-men-product data-edit="' + (unisex ? 'unisex' : 'men') + '">' +
+          '<div class="men-product-photo" role="img" aria-label="' + escapeHtml(product.imageAlt || product.name) + '" style="' + photoStyle(product) + '">' + photoBadge + '</div>' +
+          '<div class="men-product-info">' +
+          '<div class="men-product-label' + (unisex ? ' is-unisex' : '') + '">' + (unisex ? 'UNISEX' : (currentLang() === 'sw' ? 'CHAGUO LA WANAUME' : "MEN'S PICK")) + '</div>' +
+          '<p class="men-product-category">' + escapeHtml(productCategory(product)) + '</p>' +
+          '<h3>' + escapeHtml(product.name) + '</h3>' +
+          '<p class="men-product-description">' + escapeHtml(currentLang() === 'sw' && product.descriptionSw ? product.descriptionSw : product.description || '') + '</p>' +
+          '<div class="men-product-bottom"><span>' + price + '</span>' +
+          '<button type="button" class="men-add-button" data-men-add="' + product.id + '" data-base-en="ADD TO ENQUIRY +" data-base-sw="ONGEZA KWENYE MAULIZO +"' +
+          (sold ? ' disabled data-sold-out="true"' : '') + '>' + escapeHtml(action) + '</button></div></div></article>';
+      }).join('');
+      const panel = document.querySelector('[data-category-panel="' + key.toLowerCase() + '"]');
+      if (key !== 'Jewellery' && panel) {
+        panel.classList.toggle('has-products', itemsOfKey.length > 0);
+        const empty = panel.querySelector('.category-coming-copy');
+        if (empty) empty.hidden = itemsOfKey.length > 0;
+        const tabMeta = document.querySelector('[data-category-tab="' + key.toLowerCase() + '"] .collection-category-tab-meta');
+        if (tabMeta) tabMeta.textContent = itemsOfKey.length ? '(' + itemsOfKey.length + ')' : 'COMING SOON';
+      } else if (key === 'Jewellery') {
+        const tabMeta = document.querySelector('#men-category-tab-jewellery .collection-category-tab-meta');
+        if (tabMeta) tabMeta.textContent = '(' + itemsOfKey.length + ')';
+      }
+    });
+    document.querySelectorAll('[data-men-filter]').forEach(button => {
+      const key = button.dataset.menFilter;
+      const labels = currentLang() === 'sw'
+        ? { all: 'Bidhaa zote', men: 'Chaguo za wanaume', unisex: 'Unisex' }
+        : { all: 'All pieces', men: "Men's picks", unisex: 'Unisex' };
+      button.textContent = labels[key] + ' (' + (counts[key] || 0) + ')';
+      button.classList.toggle('is-active', key === placementFilter);
+      button.setAttribute('aria-pressed', String(key === placementFilter));
+    });
+    bag = bag.filter(id => byId.has(id) && !isSoldOut(byId.get(id)));
+    saveBag();
+    syncAddButtons();
+  }
 
   function showToast(message) {
     toast.textContent = message;
@@ -52,10 +130,12 @@
     document.querySelectorAll('[data-men-add]').forEach(button => {
       const id = Number(button.dataset.menAdd);
       const added = bag.includes(id);
-      const en = added ? 'ADDED TO ENQUIRY ✓' : button.dataset.baseEn;
-      const sw = added ? 'IMESHAONGEZWA ✓' : button.dataset.baseSw;
+      const product = byId.get(id);
+      const sold = isSoldOut(product);
+      const en = sold ? availabilityLabel(product) : added ? 'ADDED TO ENQUIRY ✓' : button.dataset.baseEn;
+      const sw = sold ? availabilityLabel(product) : added ? 'IMESHAONGEZWA ✓' : button.dataset.baseSw;
       button.textContent = currentLang() === 'sw' ? sw : en;
-      button.disabled = added;
+      button.disabled = sold || added;
       button.setAttribute('aria-label', (added ? 'Already added: ' : 'Add to enquiry: ') + (byId.get(id)?.name || 'product'));
     });
   }
@@ -129,6 +209,7 @@
 
   function addProduct(id) {
     if (!byId.has(id) || bag.includes(id)) return;
+    if (isSoldOut(byId.get(id))) { showToast(availabilityLabel(byId.get(id))); return; }
     bag.push(id);
     saveBag();
     renderBag();
@@ -179,9 +260,15 @@
     const button = event.target.closest('[data-men-remove]');
     if (button) removeProduct(Number(button.dataset.menRemove));
   });
-  document.querySelectorAll('[data-men-add]').forEach(button => {
-    button.addEventListener('click', () => addProduct(Number(button.dataset.menAdd)));
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-men-add]');
+    if (button) addProduct(Number(button.dataset.menAdd));
   });
+  document.querySelectorAll('[data-men-filter]').forEach(button => button.addEventListener('click', () => {
+    placementFilter = button.dataset.menFilter;
+    renderMenProducts();
+  }));
+  document.addEventListener('diane:category-change', () => renderMenProducts());
   overlay.addEventListener('click', () => closeDrawer(true));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -191,11 +278,13 @@
   });
   document.addEventListener('dcl:language', () => {
     renderBag();
+    renderMenProducts();
     if (!checkout.hidden) $('#men-checkout-summary-items').textContent =
       bag.map(id => byId.get(id)?.name).filter(Boolean).join(' · ');
   });
   window.addEventListener('storage', event => {
     if (event.key === STORAGE_KEY) { bag = readBag(); renderBag(); }
   });
+  renderMenProducts();
   renderBag();
 })();

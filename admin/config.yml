@@ -1,0 +1,58 @@
+backend:
+  name: turbo-github
+  turbo_site_id: "3aa80701-bc9b-4184-871a-10e0e83e87bd"
+  branch: feature/owner-product-dashboard
+
+media_folder: "assets/images/products"
+public_folder: "/Diane.store/assets/images/products"
+publish_mode: simple
+
+collections:
+  - name: product_library
+    label: Product Library
+    format: json
+    files:
+      - name: catalogue
+        label: All Products
+        file: "assets/data/products.json"
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            summary: "{{fields.name}} · {{fields.productType}} · {{fields.availability}}"
+            collapsed: true
+            fields:
+              - { label: Product ID, name: id, widget: number, value_type: int, hint: "Unique internal number. The current catalogue ends at 19: use 20 for the first new product, then keep counting upward. Do not reuse an ID." }
+              - { label: Product name, name: name, widget: string }
+              - label: Product type
+                name: productType
+                widget: select
+                options:
+                  - { label: Jewellery, value: Jewellery }
+                  - { label: Clothing, value: Clothing }
+                  - { label: Perfumes, value: Perfumes }
+              - { label: Product category, name: category, widget: string, hint: "Examples: Bracelets, Necklaces, Dresses, Fragrance." }
+              - { label: Product photo, name: image, widget: image, choose_url: false, media_library: { config: { max_file_size: 5242880 } } }
+              - { label: Existing photo crop position, name: position, widget: string, required: false, hint: "Only used for the existing shared photo sprite. New uploaded photos are displayed automatically." }
+              - { label: Show in women's collection, name: showInWomen, widget: boolean, default: true }
+              - label: Men's collection placement
+                name: menPlacement
+                widget: select
+                options:
+                  - { label: Not included, value: "Not included" }
+                  - { label: Men's pick, value: "Men's pick" }
+                  - { label: Unisex, value: Unisex }
+              - label: Availability
+                name: availability
+                widget: select
+                options:
+                  - { label: Ask for availability, value: "Ask for availability" }
+                  - { label: In stock, value: "In stock" }
+                  - { label: Sold out, value: "Sold out" }
+                  - { label: Limited availability, value: "Limited availability" }
+              - { label: Price, name: price, widget: string, required: false, hint: "Example: TSh 45,000. Leave blank to show price on request." }
+              - { label: Description (English), name: description, widget: text }
+              - { label: Description (Swahili), name: descriptionSw, widget: text, required: false }
+              - { label: Photo description, name: imageAlt, widget: string, required: false }
+              - { label: Material, name: material, widget: string, required: false }
+              - { label: Dimensions / size, name: dimensions, widget: string, required: false }
