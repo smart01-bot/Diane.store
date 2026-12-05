@@ -357,6 +357,22 @@
       "showInWomen": true,
       "description": "proper stuff testing ts keep it light",
       "category": "rolling perfume"
+    },
+    {
+      "descriptionSw": "Hsisusj",
+      "material": "Bsjsjs",
+      "productType": "Jewellery",
+      "price": "500000000",
+      "name": "Diana big eyes",
+      "dimensions": "Jsjsnsn",
+      "imageAlt": "Hsjjsj",
+      "menPlacement": "Unisex",
+      "id": 22,
+      "availability": "Limited availability",
+      "image": "/Diane.store/assets/images/products/app_icon.png",
+      "showInWomen": true,
+      "description": "Ugggu",
+      "category": "Testing"
     }
   ]
 }
