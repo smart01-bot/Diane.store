@@ -341,6 +341,22 @@
       "showInWomen": true,
       "description": "A delicate gold-tone chain with a playful red cherry pendant.",
       "category": "Necklaces"
+    },
+    {
+      "descriptionSw": "blaah blaaah blaaaaah",
+      "material": "golden and stuff",
+      "productType": "Perfumes",
+      "price": "100,000",
+      "name": "testing admin access",
+      "dimensions": "12x12",
+      "imageAlt": "i go to sleep just fine",
+      "menPlacement": "Unisex",
+      "id": 20,
+      "availability": "In stock",
+      "image": "/Diane.store/assets/images/products/app_icon.png",
+      "showInWomen": true,
+      "description": "proper stuff testing ts keep it light",
+      "category": "rolling perfume"
     }
   ]
 }
